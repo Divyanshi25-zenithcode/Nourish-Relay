@@ -26,6 +26,11 @@ NourishRelay provides a shared food-rescue workflow. Donors publish surplus-food
 
 **This repository is a local, browser-storage demo.** Accounts, listings, requests, connections and notes are stored in the browser on the current device and origin. Separate browsers or devices do not share data.
 
+## Opening on Laptop & Phone
+- **On a Phone & Laptop (Anywhere):**
+https://divyanshi25-zenithcode.github.io/Nourish-Relay/
+
+
 ## 3. Key features
 
 | Feature | Implemented experience |
