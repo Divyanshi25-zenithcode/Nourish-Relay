@@ -1,4 +1,5 @@
-![NourishRelay logo](./public/logo.svg)
+![NourishRelay logo](./logo.svg)
+
 
 # NourishRelay
 
@@ -12,7 +13,6 @@ Connecting food businesses with NGOs and shelters to redistribute surplus edible
 ![CSS3](https://img.shields.io/badge/CSS3-Styles-285943?logo=css3&logoColor=white)
 ![Storage: localStorage](https://img.shields.io/badge/Storage-localStorage-A8C7A0)
 
-![Prepared meals in containers on a wooden table](./public/images/meal-banner.png)
 
 ---
 
@@ -77,25 +77,7 @@ flowchart LR
 
 The donor accepts one request to reserve a listing. After collection, the listing history is updated and collected meals contribute to the displayed demo impact totals. The receiving NGO can then send a thank-you note.
 
-## 6. Screenshots
-
-### Available visual assets
-
-The banner and food photographs below are project assets. They are not screenshots of the interface.
-
-| Meal banner | Packed meals |
-| --- | --- |
-| ![Meal containers on a wooden table](public/images/meal-banner.png) | ![Packed meals on display](public/images/community-meals.jpg) |
-
-### Adding interface screenshots
-
-No application screenshots are currently included. To add them, run the app, capture the homepage, donation preview and dashboard, and save the images under `docs/screenshots/`. Then add relative image links such as
-
-```markdown
-![Homepage](docs/screenshots/homepage.png)
-![Donation preview](docs/screenshots/preview.png)
-![Dashboard](docs/screenshots/dashboard.png)
-```
+##
 
 
 
