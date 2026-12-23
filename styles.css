@@ -62,7 +62,7 @@ p { color: var(--muted); line-height: 1.65; }
 .hero {
   min-height: clamp(310px, 29vw, 470px);
   display: grid; place-items: center; overflow: hidden;
-  background: linear-gradient(90deg, #14291d72, #14291d4f 45%, #14291d69), linear-gradient(0deg, #162b1d44, #162b1d12), url("../public/images/meal-banner.png") center 48% / cover;
+  background: linear-gradient(90deg, #14291d72, #14291d4f 45%, #14291d69), linear-gradient(0deg, #162b1d44, #162b1d12), url("./meal-banner.png") center 48% / cover;
   position: relative;
 }
 .hero-content { width: 100%; text-align: center; color: #fff9e8; padding: 18px 10px; }

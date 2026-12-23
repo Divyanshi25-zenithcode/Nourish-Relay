@@ -57,8 +57,8 @@ export function journeySection() {
 }
 export function comparisonSection() {
   return '<section class="pattern compare-section"><div class="wrap"><div class="section-heading"><span class="eyebrow">THE TRANSFORMATION</span><h2>From Surplus to Second Chances</h2></div>' +
-    '<div class="compare-frame" style="--split:50%"><img src="./public/images/rice.jpg" alt="A fresh plated meal before packing">' +
-    '<img class="compare-after" src="./public/images/meal-banner.png" alt="Meals packed in containers for collection">' +
+    '<div class="compare-frame" style="--split:50%"><img src="./rice.jpg" alt="A fresh plated meal before packing">' +
+    '<img class="compare-after" src="./meal-banner.png" alt="Meals packed in containers for collection">' +
     '<span class="compare-label before">Before</span><span class="compare-label after">After</span>' +
     '<span class="compare-divider" aria-hidden="true"><b>↔</b></span><input class="compare-input" type="range" min="0" max="100" value="50" aria-label="Compare before and after meal packing"></div>' +
     '<p class="compare-caption">Slide to compare a plated meal with meals packed for collection. Donors share storage and pickup instructions with the receiving organization.</p></div></section>';

@@ -11,7 +11,7 @@ try { state = JSON.parse(localStorage.getItem(KEY)); } catch {}
 if (!state || state.version !== 1) state = seed();
 // Resolve built-in images saved by older versions under the deployed site directory.
 for (const listing of state.listings) {
-  if (listing.image?.startsWith('/public/images/')) listing.image = '.' + listing.image;
+  if (listing.image && /^(?:\.\/|\/)?public\/images\//.test(listing.image)) listing.image = './' + listing.image.split('/').pop();
 }
 expire(state);
 let stopEffects = () => {}, menuOpen = false, draft = null, dashboardTab = 'Overview';
@@ -93,7 +93,7 @@ function home() {
     '<div class="food-grid">' + state.listings.filter(l => ['Available','Requested'].includes(l.status)).slice(0,4).map(foodCard).join('') + '</div>' +
     '<div class="center-actions">' + link('View All Donations ' + icon('arrow',17),'explore','btn primary') + '</div></div></section>' +
     '<section class="pattern community"><div class="wrap community-layout"><div>' + heading('OUR COMMUNITY','Better together','Food businesses and community organizations work side by side to keep good food on the table.') +
-    link('Join the Network ' + icon('arrow',18),'register','btn primary') + '</div><div class="community-photos"><img src="./public/images/community-meals.jpg" alt="Packed meals ready for distribution" loading="lazy"><img src="./public/images/community-market.jpg" alt="Prepared food displayed at a market" loading="lazy"></div></div></section>';
+    link('Join the Network ' + icon('arrow',18),'register','btn primary') + '</div><div class="community-photos"><img src="./community-meals.jpg" alt="Packed meals ready for distribution" loading="lazy"><img src="./community-market.jpg" alt="Prepared food displayed at a market" loading="lazy"></div></div></section>';
 }
 function impactPage() {
   const collected = state.listings.filter(l => l.status === 'Collected');
@@ -295,7 +295,7 @@ function aboutDashboard() {
     ['Confirm the pickup','The donor reviews the requests and accepts one organization. The donation becomes reserved, and the selected group receives an update. Both groups can use the contact and pickup details to arrange collection.'],
     ['Complete the handover','Once the food has been picked up, the donor marks it as collected. The status and history are updated so both groups can keep track of the donation.']
   ];
-  return '<section class="about-dashboard panel"><div class="about-dashboard-photo"><img src="./public/images/meal-banner.png" alt="Prepared meals in containers on a wooden table"></div>' +
+  return '<section class="about-dashboard panel"><div class="about-dashboard-photo"><img src="./meal-banner.png" alt="Prepared meals in containers on a wooden table"></div>' +
     '<div class="about-dashboard-body"><span class="eyebrow">ABOUT NOURISHRELAY</span><h2>What is NourishRelay?</h2>' +
     '<p>NourishRelay helps food businesses share surplus food with shelters and community groups. When a business has food that is still suitable to eat, it can offer it for pickup. Community groups can find that food and request it for the people they serve.</p>' +
     '<p>The goal is to make donations easier to coordinate, reduce food waste and help more meals reach people who need them.</p>' +
@@ -508,7 +508,7 @@ document.addEventListener('submit', async e => {
       if (new Date(data.deadline) <= new Date() || new Date(data.prepared) > new Date(data.deadline)) throw Error('Pickup must be in the future and after preparation.');
       const image = await photoData(data.photo);
       delete data.photo;
-      draft = { ...draft, ...data, image: image || draft?.image || './public/images/rice.jpg',
+      draft = { ...draft, ...data, image: image || draft?.image || './rice.jpg',
         prepared:new Date(data.prepared).toISOString(), deadline:new Date(data.deadline).toISOString(),
         servings:Number(data.servings), weight:Number(data.weight) };
       go('preview');

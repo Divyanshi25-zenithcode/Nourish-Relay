@@ -28,7 +28,7 @@ export function seed() {
     listings: rows.map((r, i) => ({
       id: 'food-' + i, name: r[0], org: r[1], owner: i === 0 || i === 4 ? 'donor' : 'org-' + i,
       servings: r[2], location: r[3], deadline: future(r[4]), category: r[5], dietary: r[6],
-      image: './public/images/' + r[7] + '.jpg', allergens: r[8], status: 'Available',
+      image: './' + r[7] + '.jpg', allergens: r[8], status: 'Available',
       description: 'Freshly prepared surplus food, packed for a convenient community pickup.',
       weight: Math.round(r[2] * 0.4), prepared: future(-1), address: r[3] + ', community pickup entrance',
       storage: 'Keep chilled until collection', contact: 'pickup@' + r[1].toLowerCase().replace(/[^a-z]/g, '') + '.example',
