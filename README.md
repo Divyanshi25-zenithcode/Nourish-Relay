@@ -97,90 +97,8 @@ No application screenshots are currently included. To add them, run the app, cap
 ![Dashboard](docs/screenshots/dashboard.png)
 ```
 
-## 7. Installation
 
-### Prerequisites
 
-- Node.js 22 or newer is recommended. The project was tested with Node.js 22.
-- npm comes with Node.js.
-- Git is needed if you are cloning the repository.
-- A current browser with JavaScript, Canvas, SVG and Web Crypto support.
-
-### 1. Get the project
-
-Clone your repository using its actual URL, then enter the project directory. Replace `<repository-url>` with the URL supplied by the project owner.
-
-```bash
-git clone <repository-url> nourish-relay
-cd nourish-relay
-```
-
-If you already have the project files, open a terminal in the folder containing `package.json`.
-
-### 2. Install
-
-```bash
-npm install
-```
-
-The app has no external npm dependencies. Installation is optional for running the current code.
-
-### 3. Configure storage
-
-No database setup, API key or environment file is required. Demo data is seeded in the browser and changes are saved to `localStorage`. Use the same browser and URL when switching roles to share the local demo state.
-
-### 4. Start
-
-```bash
-npm run dev
-```
-
-Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). `npm start` runs the same server. Keep the terminal open while using the application. Opening `index.html` directly with a `file:` URL will not load the module-based app correctly.
-
-### 5. Run tests
-
-```bash
-npm test
-```
-
-This runs the lifecycle and NGO connection unit tests.
-
-An optional browser smoke test checks desktop and mobile layouts, preview and assistant interactions, and a donor-to-NGO collection and thank-you journey. Start the server first, then run
-
-```bash
-node tests/browser-smoke.mjs
-```
-
-The smoke test requires Google Chrome. On Windows it defaults to the standard Chrome installation path. Set `CHROME_PATH` if Chrome is installed elsewhere. It launches an isolated headless profile.
-
-## 8. Environment variables
-
-No environment variables are required for the app. Optional variables are shown with non-secret example values.
-
-| Variable | Purpose | Example |
-| --- | --- | --- |
-| `PORT` | Local server port, default `5173` | `5180` |
-| `CHROME_PATH` | Chrome executable for the browser smoke test | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
-| `TEST_URL` | Base URL for the browser smoke test, including the trailing slash | `http://127.0.0.1:5173/` |
-
-For example, in PowerShell
-
-```powershell
-$env:PORT = "5180"
-npm start
-```
-
-Open `http://127.0.0.1:5180/` if you change the port. The server binds to the loopback address.
-
-## 9. Demo instructions
-
-Select **Login** and choose a demo role, or enter the corresponding credentials below.
-
-| Role | Email | Demo password |
-| --- | --- | --- |
-| Food Donor | `donor@nourishrelay.demo` | `Nourish123!` |
-| NGO / Shelter | `ngo@nourishrelay.demo` | `Nourish123!` |
-| Administrator | `admin@nourishrelay.demo` | `Nourish123!` |
 
 ### Donor-to-NGO journey
 
@@ -233,47 +151,12 @@ Donors must follow applicable food safety laws and organizational procedures. Li
 
 The priority meter reflects time remaining until the listed pickup deadline. It does **not** establish food safety, freshness or legal compliance. The app does not independently verify food handling conditions.
 
-## 12. Challenges and future scope
 
-### Current limitations
-
-- Browser storage is local, has limited capacity and can be cleared by the user.
-- Local role checks and password hashing are suitable for a demonstration. They do not provide production-grade authentication or server-enforced authorization.
-- Data is not synchronized across devices. The demo uses neighborhood text rather than geographic distance.
-- The guide uses predefined responses and local search. It does not call an AI service.
-- Notifications and deadline updates are in-app while the application is in use.
-- Sample organizations, contact details and impact totals are fictional.
-
-### Planned improvements
-
-The following are potential extensions and are **not implemented** in this repository.
-
-- A server-backed database with transactional reservations and shared organization records.
-- Production authentication, authorization and organization verification.
-- Geocoded search, distance filters and a map view.
-- Background notifications and optional email or SMS delivery.
-- Auditable food-safety records and operational reporting.
 
 ## 13. Social impact
 
 NourishRelay aims to reduce avoidable food waste and make redistribution easier for community organizations. The impact page uses illustrative baseline figures and adds locally collected donations. These figures are demo estimates and should not be treated as measured real-world results.
 
-## 14. Team and credits
-
-### Team
-
-Team member names and roles have not been supplied. Add the project’s contributors here when they are available.
-
-### Resources
-
-- The NourishRelay logo, interface icons and story illustrations are SVG artwork in this project.
-- The meal banner and community photos were supplied for this project.
-- Additional food photographs were sourced from Unsplash. Original image links are available for [hero](https://images.unsplash.com/photo-1547592180-85f173990554), [rice](https://images.unsplash.com/photo-1512621776951-a57141f2eefd), [sandwich](https://images.unsplash.com/photo-1539252554453-80ab65ce3586), [pasta](https://images.unsplash.com/photo-1551183053-bf91a1d81141) and [fruit](https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea).
-- Confirm usage rights for supplied photographs before public distribution.
-
-## 15. License
-
-No license file is currently included. The package is marked private. Add a license chosen by the project owner before distributing the code under an open-source license.
 
 ## GitHub Pages deployment
 
