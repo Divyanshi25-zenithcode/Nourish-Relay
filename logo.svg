@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="84" height="84" fill="none">
+  <style>
+    .plate { stroke-dasharray: 1; animation: draw .75s ease both; }
+    .heart { transform-origin: 32px 32px; animation: reveal .55s .38s ease both; }
+    .arrows-intro { transform-origin: 32px 32px; animation: turn 1.2s ease both; }
+    .arrows { transform-origin: 32px 32px; }
+    svg:hover .arrows { animation: nudge .6s ease-in-out; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes reveal { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+    @keyframes turn { from { opacity: 0; transform: rotate(-75deg); } to { opacity: 1; transform: rotate(0); } }
+    @keyframes nudge { 0%,100% { transform: rotate(0); } 45% { transform: rotate(12deg); } 72% { transform: rotate(-3deg); } }
+    @media (prefers-reduced-motion: reduce) { .plate, .heart, .arrows-intro, .arrows, svg:hover .arrows { animation: none; } .plate { stroke-dasharray: none; } }
+  </style>
+  <circle class="plate" pathLength="1" cx="32" cy="32" r="21" stroke="#285943" stroke-width="3.4"/>
+  <path class="heart" d="M32 42 21 32c-6-7 4-14 11-6 7-8 17-1 11 6Z" fill="#F4A261" stroke="#285943" stroke-width="2.3" stroke-linejoin="round"/>
+  <g class="arrows-intro"><path class="arrows" d="M8 32A24 24 0 0 1 44 11M44 5v8l-8-1M56 32A24 24 0 0 1 20 53m0 6v-8l8 1" stroke="#285943" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

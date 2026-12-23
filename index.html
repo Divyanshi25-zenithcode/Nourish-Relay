@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="description" content="NourishRelay connects food donors and community organizations to rescue surplus meals.">
+  <title>NourishRelay — Rescue food. Deliver hope.</title>
+  <link rel="icon" href="./public/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/experience.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app">
+    <div id="startup-message" style="max-width:36rem;margin:12vh auto;padding:1.5rem;color:#183c2c;font-family:system-ui,sans-serif">
+      <h1 style="font-size:2rem">NourishRelay</h1>
+      <p id="startup-status" role="status">Loading the food rescue network…</p>
+      <noscript>Please enable JavaScript to use NourishRelay.</noscript>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    function showStartupError() {
+      const status = document.getElementById('startup-status');
+      if (!status || status.dataset.failed) return;
+      status.dataset.failed = 'true';
+      status.textContent = location.protocol === 'file:'
+        ? 'Start the app with npm start, then open http://127.0.0.1:5173/.'
+        : (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+          ? 'The application could not load. Refresh this page or restart the local server with npm start.'
+          : 'NourishRelay could not load. Refresh the page. If the problem continues, check that the complete site was deployed.';
+      const retry = document.createElement('button');
+      retry.textContent = 'Refresh page';
+      retry.onclick = () => location.reload();
+      status.after(retry);
+    }
+    window.addEventListener('error', () => {
+      if (document.getElementById('startup-status')) showStartupError();
+    }, true);
+    setTimeout(() => {
+      if (document.getElementById('startup-status')) showStartupError();
+    }, 8000);
+  </script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
